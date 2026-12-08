@@ -18,7 +18,7 @@ function formatIdUmkm(userId) {
   return `UMKM${String(finalNum).padStart(3, "0")}`;
 }
 
-export function bangunPayload(sections, answers, userId, role) {
+export function bangunPayload(sections, answers, userId, role, email = "") {
   const safeUserId =
     userId !== undefined && userId !== null && String(userId).trim() !== ""
       ? userId
@@ -61,10 +61,13 @@ export function bangunPayload(sections, answers, userId, role) {
     factorScores[factorKey] = normalizedScore;
   });
 
+  const cleanEmail = typeof email === "string" ? email.trim() : "";
+
   return {
     id_umkm: formatIdUmkm(safeUserId),
     id_user: safeUserId,
     role: role || "Pemilik",
+    ...(cleanEmail ? { email: cleanEmail } : {}),
     ...factorScores,
   };
 }

@@ -12,6 +12,13 @@ export default function Asesmen() {
 
   const role = profileData?.role || "Pemilik";
   const userId = userData?.id_user;
+  const userEmail =
+    userData?.email ||
+    userData?.user_email ||
+    profileData?.email ||
+    profileData?.user_email ||
+    localStorage.getItem("userEmail") ||
+    "";
 
   const [lastSavedAssessmentDate, setLastSavedAssessmentDate] = useState(
     localStorage.getItem("lastAssessmentDate") || ""
@@ -163,7 +170,7 @@ export default function Asesmen() {
       const totalSkorLokal = Math.round(avg);
 
       // 2. Kirim payload asesmen ke webhook n8n via VITE_N8N_WEBHOOK_URL
-      const payload = bangunPayload(sections, answers, userId, role);
+      const payload = bangunPayload(sections, answers, userId, role, userEmail);
       const prediksi = await kirimPrediksi(payload);
 
       // Simpan hasil prediksi & asesmen terakhir ke localStorage agar aman saat pindah halaman
