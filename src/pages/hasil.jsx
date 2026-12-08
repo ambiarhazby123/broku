@@ -31,6 +31,7 @@ export default function Hasil() {
 
   const data = location.state?.factors || [];
   const total = location.state?.total || 0;
+  const prediksi = location.state?.prediksi || null; // hasil dari webhook n8n
 
   useEffect(() => {
     if (data.length) {
@@ -360,6 +361,21 @@ export default function Hasil() {
                 <p>Meningkat 4.2%</p>
               </div>
             </div>
+
+            {prediksi && (
+              <div className="mt-4 border-t pt-3 text-xs">
+                <p className="text-gray-400">STATUS KESEHATAN (n8n)</p>
+                <p className="text-base font-bold text-blue-900">
+                  {prediksi.status.replace("_", " ")}
+                </p>
+                <p className="text-gray-500">
+                  {prediksi.label} · Skor {prediksi.total_skor}/30
+                </p>
+                {prediksi.pesan && (
+                  <p className="mt-1 font-semibold text-red-600">{prediksi.pesan}</p>
+                )}
+              </div>
+            )}
           </div>
         </div>
 

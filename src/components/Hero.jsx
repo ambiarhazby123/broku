@@ -5,13 +5,13 @@ export default function Hero() {
   // Fungsi untuk mengirim data ke webhook n8n saat tombol diklik
   const handleSendWebhook = async () => {
     try {
-      await fetch('http://localhost:5678/webhook-test/023df11f-2b68-471a-9684-6b5a39b68aea', {
+      await fetch('https://corporation-sip-listening-minnesota.trycloudflare.com/webhook/predict', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          pesan: "Halo, data tes dikirim dari tombol Mulai Sekarang Si Sehat!",
+          pesan: "Halo, data tes dikirim dari tombol Mulai Sekarang Broku!",
           waktu: new Date().toISOString()
         }),
       });
